@@ -1,5 +1,5 @@
 ---
-title: "Agents and the Identity Question"
+title: "Agents, and the Identity Underneath"
 date: "2026-06-24"
 author: frosty
 categories:
