@@ -58,18 +58,18 @@ BREAK_ONLY_BEFORE = \[Network-log\]
 ## Phase 2 - Extracting Custom Fields
 To add the custom fields, we'll need to modify some more files, like `transforms.conf` and `fields.conf` while making one small addition to `props.conf` .
 
-```props.conf
+```
 TRANSFORMS-network = network_custom_fields
 ```
 
-```transforms.conf
+```
 [network_custom_fields]
 REGEX = User named (.+?) from (.+?) department accessed the resource ([^/\s]+)(/\S*) from the source IP (\d{1,3}(?:\.\d{1,3}){3}) and country\s+(.+?)\s+at:
 FORMAT = Username::$1 Department::$2 Domain::$3 URI::$4 SourceIP::$5 Country::$6
 WRITE_META = true
 ```
 
-```fields.conf
+```
 [Username]
 INDEXED = true
 
@@ -107,7 +107,7 @@ Q: After you’ve extracted the relevant fields, what `Domain` appears in the lo
 
 A: search with this:
 
-```spl
+```
 Domain=*
 | top Domain
 ```
@@ -116,7 +116,7 @@ Q: How many `Username` field values exist within the events generated?
 
 A: search with this:
 
-```spl
+```
 Username=*
 | stats dc(Username) AS unique_users
 ```
@@ -125,7 +125,7 @@ Q: How many `URI` field values were you able to extract from the available logs?
 
 A: search with this:
 
-```spl
+```
 URI=*
 | stats dc(URI) as Unique_URI
 ```
@@ -134,7 +134,7 @@ Q: As you begin analyzing the network traffic, how many individual `/products` p
 
 A: search with this:
 
-```spl
+```
 URI="/products*"
 | stats dc(URI) as Product_Pages
 ```
@@ -143,7 +143,7 @@ Q: What is the only `URI` field value found in the event data without a file ext
 
 A: search with this:
 
-```spl
+```
 URI="/*/"
 | top URI
 ```
@@ -152,7 +152,7 @@ Q: Who is the most active User on the network?
 
 A: search with this:
 
-```spl
+```
 Username=*
 | top Username
 | head 5
@@ -162,7 +162,7 @@ Q: How many unique IP ranges are represented in the observed network traffic?
 
 A: search with this:
 
-```spl
+```
 Username=*
 | eval ip_range=case(
     cidrmatch("10.0.0.0/8", SourceIP), "10.0.0.0/8",
@@ -176,7 +176,7 @@ Q: Which user accessed the `secret-document.pdf` on your client's server?
 
 A: search with this:
 
-```spl
+```
 URI=*Secret-Document.pdf
 | top Username
 ```
